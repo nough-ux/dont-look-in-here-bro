@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7df">
+  <title>منهي التراكمات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div id="cardPeeker" class="card-peeker" aria-hidden="true">
+    <div class="peeker-body">
+      <div class="peeker-ears"></div>
+      <div class="peeker-head">
+        <span class="peeker-eye left"></span><span class="peeker-eye right"></span>
+        <span class="peeker-muzzle"></span>
+      </div>
+      <div class="peeker-paw left"></div><div class="peeker-paw right"></div>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Backlog Finisher">
+      <span class="brand-cat" aria-hidden="true">🐈</span>
+      <span><b data-i18n="appName">منهي التراكمات</b><small data-i18n="tagline">نظام جدولة شديد الجدّية… تقريباً</small></span>
+    </a>
+    <nav class="top-actions">
+      <button class="icon-button" id="themeBtn" title="Theme">🌙</button>
+      <button class="lang-switch" id="langBtn"><span>EN</span></button>
+      <button class="primary" id="openTaskBtn">+ <span data-i18n="newTask">مهمة جديدة</span></button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span>🏠</span><b data-i18n="dashboard">لوحة التحكم</b></button>
+        <button class="nav-item" data-view="tasks"><span>📋</span><b data-i18n="tasks">المهام</b><em id="taskCountNav">0</em></button>
+        <button class="nav-item" data-view="planner"><span>🗓️</span><b data-i18n="plan">الخطة</b></button>
+        <button class="nav-item" data-view="stats"><span>📊</span><b data-i18n="stats">الإحصاءات</b></button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="level-row"><span data-i18n="level">المستوى</span><b id="levelLabel">0</b></div>
+        <div class="xp-track"><i id="xpBar"></i></div>
+        <small id="xpLabel">0 XP</small>
+      </div>
+      <div class="mini-quote" id="sidebarQuote">القط متشكك في خطتك.</div>
+    </aside>
+
+    <section class="content">
+      <div id="dashboardView" class="view active">
+        <section class="hero">
+          <div>
+            <p class="eyebrow" data-i18n="todayMission">مهمة اليوم</p>
+            <h1 id="heroTitle">يا هلا، أيها المؤجل المحترف.</h1>
+            <p id="heroSubtitle">لدينا سبب للاعتقاد بأن المهام تؤلف عصابة ضدك.</p>
+          </div>
+          <button class="hero-mascot" id="heroCat" type="button" aria-label="Cat">
+            <svg class="cartoon-cat" viewBox="0 0 220 210" role="img" aria-label="Misho the cat">
+              <g class="cat-tail"><path d="M168 150 C215 149 213 91 184 96" fill="none" stroke="#29251f" stroke-width="22" stroke-linecap="round"/><path d="M168 150 C208 147 207 97 184 101" fill="none" stroke="#ef7f63" stroke-width="13" stroke-linecap="round"/></g>
+              <g class="cat-body"><ellipse cx="110" cy="149" rx="59" ry="48" fill="#ef7f63" stroke="#29251f" stroke-width="5"/><ellipse cx="110" cy="155" rx="36" ry="38" fill="#fff1cf"/></g>
+              <g class="cat-legs"><path d="M74 173 Q68 198 87 199" fill="#ef7f63" stroke="#29251f" stroke-width="5"/><path d="M146 173 Q152 198 133 199" fill="#ef7f63" stroke="#29251f" stroke-width="5"/></g>
+              <g class="cat-head">
+                <path d="M48 73 L55 25 L85 55 M172 73 L165 25 L135 55" fill="#ef7f63" stroke="#29251f" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M55 72 Q110 27 165 72 Q176 128 110 144 Q44 128 55 72" fill="#ef7f63" stroke="#29251f" stroke-width="5"/>
+                <path d="M59 57 L63 38 L77 58M161 57 L157 38 L143 58" fill="#ffd7bd"/>
+                <g class="cat-eyes"><ellipse cx="83" cy="88" rx="10" ry="13" fill="#fff"/><ellipse cx="137" cy="88" rx="10" ry="13" fill="#fff"/><ellipse class="pupil" cx="85" cy="90" rx="5" ry="8" fill="#29251f"/><ellipse class="pupil" cx="135" cy="90" rx="5" ry="8" fill="#29251f"/></g>
+                <path d="M103 105 Q110 112 117 105" fill="#29251f"/><path d="M110 105 Q110 119 98 121M110 105 Q110 119 122 121" fill="none" stroke="#29251f" stroke-width="3"/>
+                <path d="M69 107 L28 99M70 116 L25 119M151 107 L192 99M150 116 L195 119" stroke="#29251f" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="cat-paws"><ellipse cx="67" cy="179" rx="18" ry="11" fill="#ef7f63" stroke="#29251f" stroke-width="5"/><ellipse cx="153" cy="179" rx="18" ry="11" fill="#ef7f63" stroke="#29251f" stroke-width="5"/></g>
+            </svg>
+          </button>
+        </section>
+
+        <div id="backlogAnnouncement" class="backlog-announcement" role="status" aria-live="polite"></div>
+
+        <section class="stats-grid">
+          <article class="stat-card yellow"><span>🔥</span><div><small data-i18n="streak">السلسلة</small><b id="streakStat">0</b></div></article>
+          <article class="stat-card pink"><span>⏰</span><div><small data-i18n="overdue">متأخرة</small><b id="overdueStat">0</b></div></article>
+          <article class="stat-card blue"><span>✓</span><div><small data-i18n="done">منجز</small><b id="doneStat">0</b></div></article>
+          <article class="stat-card green"><span>⚡</span><div><small data-i18n="xp">نقاط الخبرة</small><b id="xpStat">0</b></div></article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel today-panel">
+            <div class="panel-heading"><div><p class="eyebrow" data-i18n="forToday">خطة اليوم</p><h2 data-i18n="todayTasks">مهام اليوم</h2></div><button class="text-button" id="goPlanner" data-i18n="editPlan">تعديل الخطة →</button></div>
+            <div id="todayTasks" class="task-list"></div>
+          </section>
+          <section class="panel roast-panel">
+            <p class="eyebrow" data-i18n="backlogRoast">تحليل تراكماتك</p>
+            <h2 data-i18n="catVerdict">حكم القط</h2>
+            <div class="roast-score"><span id="roastEmoji">😾</span><b id="roastScore">0</b><small>/100</small></div>
+            <p id="roastText">يبدو الهدوء هنا… مشتبه فيه.</p>
+            <button class="secondary" id="excuseBtn" data-i18n="excuseGenerator">ولّد عذرًا</button>
+          </section>
+        </div>
+        <section class="animal-team" aria-label="Animal productivity team">
+          <div class="animal-team-heading"><p class="eyebrow" data-i18n="animalTeam">فريق الإنتاجية</p><h2 data-i18n="animalTeamTitle">المقر اللي ما حد طلبه</h2></div>
+          <div class="animal-grid">
+            <button class="animal-card" data-animal="lion">
+              <span class="animal-emoji" aria-hidden="true">🦁</span>
+              <b data-i18n="lionName">الأسد</b><p data-animal-caption="lion">انت على بتاعي</p>
+            </button>
+            <button class="animal-card" data-animal="lioness">
+              <span class="animal-emoji" aria-hidden="true">🦁</span>
+              <b data-i18n="lionessName">اللبؤة</b><p data-animal-caption="lioness">يالبوة كمل لسا باقي كثير</p>
+            </button>
+            <button class="animal-card" data-animal="gorilla">
+              <span class="animal-emoji" aria-hidden="true">🦍</span>
+              <b data-i18n="gorillaName">الغوريلا</b><p data-animal-caption="gorilla">بس يا نيكة!</p>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div id="tasksView" class="view">
+        <div class="view-heading"><div><p class="eyebrow" data-i18n="taskArchive">أرشيف النوايا الحسنة</p><h1 data-i18n="allTasks">كل المهام</h1></div><button class="primary" id="openTaskBtn2">+ <span data-i18n="newTask">مهمة جديدة</span></button></div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="ابحث عن الندم…">
+          <select id="filterStatus"><option value="all" data-i18n="all">الكل</option><option value="open" data-i18n="open">غير منجزة</option><option value="done" data-i18n="done">منجزة</option></select>
+          <select id="filterPriority"><option value="all" data-i18n="allPriorities">كل الأولويات</option><option value="high" data-i18n="high">عالية</option><option value="medium" data-i18n="medium">متوسطة</option><option value="low" data-i18n="low">منخفضة</option></select>
+        </div>
+        <div id="taskList" class="task-list full"></div>
+      </div>
+
+      <div id="plannerView" class="view">
+        <div class="view-heading"><div><p class="eyebrow" data-i18n="thePlan">الخطة التي للقط رأي فيها</p><h1 data-i18n="planner">مخطط الانجاز</h1></div></div>
+        <div class="planner-tabs"><button class="active" data-mode="auto" data-i18n="autoMode">وضع التلقائي</button><button data-mode="manual" data-i18n="manualMode">وضع يدوي</button></div>
+        <section id="autoPlanner" class="planner-mode active">
+          <div class="panel">
+            <div class="panel-heading"><div><h2 data-i18n="smartPlan">الخطة الذكية المحلية</h2><p data-i18n="smartPlanDesc">تحليل فوري بلا سحابة أو وعود كبيرة.</p></div><button class="primary" id="generatePlan" data-i18n="generate">ولّد الخطة</button></div>
+            <div id="planOutput" class="plan-output"></div>
+          </div>
+        </section>
+        <section id="manualPlanner" class="planner-mode">
+          <div class="panel">
+            <h2 data-i18n="manualTitle">أنت القائد. القط مساعد غير مؤهل.</h2>
+            <div class="manual-controls"><input id="manualDate" type="date"><select id="manualTask"></select><button class="primary" id="addPlanItem" data-i18n="addToPlan">أضف للخطة</button></div>
+            <div id="manualPlan" class="plan-output"></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="statsView" class="view">
+        <div class="view-heading"><div><p class="eyebrow" data-i18n="numbers">الأرقام لا تكذب… غالباً</p><h1 data-i18n="stats">الإحصاءات</h1></div></div>
+        <div class="stats-grid large">
+          <article class="stat-card yellow"><span>📦</span><div><small data-i18n="totalTasks">كل المهام</small><b id="totalStat">0</b></div></article>
+          <article class="stat-card pink"><span>⏳</span><div><small data-i18n="openTasks">غير المنجزة</small><b id="openStat">0</b></div></article>
+          <article class="stat-card blue"><span>✅</span><div><small data-i18n="completedTasks">المهام المنجزة</small><b id="completedStat">0</b></div></article>
+          <article class="stat-card green"><span>🧩</span><div><small data-i18n="subtasksDone">الخطوات المنجزة</small><b id="subtasksStat">0</b></div></article>
+        </div>
+        <section class="panel"><h2 data-i18n="workload">توزيع الأولويات</h2><div id="priorityChart" class="priority-chart"></div></section>
+        <section class="panel"><h2 data-i18n="completedHistory">سجل الانتصارات</h2><div id="completedHistory"></div></section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow" data-i18n="honestMode">الوضع الصادق</p><h2 id="taskDialogTitle" data-i18n="newTask">مهمة جديدة</h2></div><button type="button" class="icon-button" id="closeTask" aria-label="Close">×</button></div>
+      <input type="hidden" id="taskId">
+      <label data-i18n="taskTitle">عنوان المهمة</label><input id="taskTitle" required maxlength="120" data-i18n-placeholder="taskTitlePlaceholder" placeholder="مثلاً: تنظيف الكهف الذي تسميه مكتبك">
+      <label data-i18n="description">الوصف</label><textarea id="taskDescription" rows="3"></textarea>
+      <div class="form-grid">
+        <div><label data-i18n="deadline">الموعد النهائي</label><input id="taskDeadline" type="date"></div>
+        <div><label data-i18n="priority">الأولوية</label><select id="taskPriority"><option value="high" data-i18n="high">عالية</option><option value="medium" selected data-i18n="medium">متوسطة</option><option value="low" data-i18n="low">منخفضة</option></select></div>
+        <div><label data-i18n="category">التصنيف</label><input id="taskCategory" list="categories" data-i18n-placeholder="categoryPlaceholder" placeholder="شغل، منزل…"><datalist id="categories"><option>Work</option><option>Home</option><option>Personal</option></datalist></div>
+        <div><label data-i18n="duration">المدة بالدقائق</label><input id="taskDuration" type="number" min="5" max="480" value="30"></div>
+      </div>
+      <div class="subtask-editor"><div class="subtask-heading"><b data-i18n="subtasks">خطوات صغيرة</b><button type="button" class="text-button" id="addSubtask">+ <span data-i18n="addStep">أضف خطوة</span></button></div><div id="subtaskFields"></div></div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelTask" data-i18n="cancel">إلغاء</button><button type="submit" class="primary" data-i18n="save">احفظ المهمة</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog"><div class="confirm-art">😾</div><h2 id="confirmTitle">متأكد؟</h2><p id="confirmText">القط لا يؤيد هذا القرار.</p><div class="dialog-actions"><button class="secondary" id="confirmCancel" data-i18n="cancel">تراجع</button><button class="danger" id="confirmYes" data-i18n="delete">احذف</button></div></dialog>
+  <div id="chatgptPopup" class="chatgpt-popup" role="dialog" aria-modal="false" aria-live="polite">
+    <div class="chatgpt-head"><span class="ai-orb">✦</span><b>ChatGPT-ish</b><button id="closeChatgpt" type="button" aria-label="Close">×</button></div>
+    <div class="typing-row"><span></span><span></span><span></span></div>
+    <p id="chatgptText"></p>
+  </div>
+  <div id="buttonChallenge" class="button-challenge" role="dialog" aria-live="polite">
+    <div class="challenge-heading"><b data-i18n="catchButton">اصطياد الزر 💀</b><button id="cancelChallenge" type="button" aria-label="Cancel">×</button></div>
+    <div class="challenge-count"><strong id="challengeCount">0</strong><span>/</span><strong id="challengeTarget">7</strong></div>
+    <div class="challenge-progress"><i id="challengeProgress"></i></div>
+    <p id="challengeMessage">أول ضغطة؟ دي كانت صدفة.</p>
+  </div>
+  <div id="centerAnnouncement" class="center-announcement" role="status" aria-live="polite"><span></span></div>
+  <div id="toast" class="toast"></div>
+  <canvas id="confetti"></canvas>
+  <script src="dialogue.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
