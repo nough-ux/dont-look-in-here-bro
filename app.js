@@ -294,12 +294,13 @@ function showChatgpt(done){
  popup.classList.remove('done');text.textContent='';popup.classList.add('show');
  let finished=false;
  const finish=()=>{if(finished)return;finished=true;popup.classList.add('closing');setTimeout(()=>{popup.classList.remove('show','done','closing');if(done)done()},260)};
- const close=$('#closeChatgpt');close.disabled=true;close.onclick=finish;
- setTimeout(()=>{close.disabled=false},5000);
+ const close=$('#closeChatgpt');close.disabled=false;close.onclick=finish;
  setTimeout(()=>{popup.classList.add('done');text.textContent=chatgptMessage()},650);
+ setTimeout(finish,6650);
 }
 const possessKeys={openTaskBtn:'bf_possess_new_top',openTaskBtn2:'bf_possess_new_list',generatePlan:'bf_possess_plan'};
-const chatKeys={openTaskBtn:'bf_chat_new_top',openTaskBtn2:'bf_chat_new_list',generatePlan:'bf_chat_plan'};
+const chatFirstKeys={openTaskBtn:'bf_chat_first_new_top',openTaskBtn2:'bf_chat_first_new_list',generatePlan:'bf_chat_first_plan'};
+const disappearFirstKeys={openTaskBtn:'bf_disappear_first_new_top',openTaskBtn2:'bf_disappear_first_new_list',generatePlan:'bf_disappear_first_plan'};
 function shouldFirstOrRate(key,rate){
  if(localStorage.getItem(key)!=='1'){localStorage.setItem(key,'1');return true}
  return Math.random()<rate;
@@ -378,12 +379,20 @@ function teleportButton(button,done){
  const newRect=button.getBoundingClientRect(),newFx=document.createElement('div');newFx.className='teleport-fx';newFx.style.left=(newRect.left+newRect.width/2)+'px';newFx.style.top=(newRect.top+newRect.height/2)+'px';document.body.append(newFx);
  setTimeout(()=>{Object.assign(button.style,{position:original.position||'',left:original.left||'',top:original.top||'',right:original.right||'',zIndex:original.zIndex||''});button.classList.remove('button-teleport');oldFx.remove();newFx.remove();done()},950);
 }
-function runPossessed(button,kind,done,first=false){
- const roll=first?Math.floor(Math.random()*3)/3:Math.random();
- if((first&&roll<1/3)||(!first&&roll<.35)){showChatgpt(()=>{button.dataset.chatReady='1';button.dataset.mischiefRunning='';});return}
- if((first&&roll<2/3)||(!first&&roll<.55)){startButtonChallenge(button,done);return}
- if(!first&&roll<.70){teleportButton(button,done);return}
- if(first){teleportButton(button,done);return}
+function runButtonEasterEgg(button,kind,done){
+ if(!localStorage.getItem(chatFirstKeys[kind])){
+  localStorage.setItem(chatFirstKeys[kind],'1');
+  showChatgpt(()=>{button.dataset.chatReady='1';button.dataset.mischiefRunning='';});
+  return;
+ }
+ if(!localStorage.getItem(disappearFirstKeys[kind])){
+  localStorage.setItem(disappearFirstKeys[kind],'1');
+  startButtonChallenge(button,done);
+  return;
+ }
+ const roll=Math.random();
+ if(roll<.55){showChatgpt(()=>{button.dataset.chatReady='1';button.dataset.mischiefRunning='';});return}
+ if(roll<.85){startButtonChallenge(button,done);return}
  done();
 }
 function attachMischief(button,kind,realAction){
@@ -397,12 +406,9 @@ function attachMischief(button,kind,realAction){
   }
   if(button.dataset.mischiefRunning==='1')return;
   e.preventDefault();e.stopImmediatePropagation();
-  const possessFirst=localStorage.getItem(possessKeys[kind])!=='1';
-  const possessTriggered=possessFirst?true:Math.random()<.70;
   const finish=()=>{button.dataset.mischiefRunning='';realAction();};
-  if(possessFirst)localStorage.setItem(possessKeys[kind],'1');
-  if(possessTriggered){button.dataset.mischiefRunning='1';runPossessed(button,kind,()=>{button.dataset.mischiefRunning='';finish()},possessFirst);}
-  else finish();
+  button.dataset.mischiefRunning='1';
+  runButtonEasterEgg(button,kind,()=>{button.dataset.mischiefRunning='';finish()});
  },true);
 }
 attachMischief($('#openTaskBtn'),'openTaskBtn',()=>openTaskDialog());
