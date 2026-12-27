@@ -54,6 +54,25 @@ Object.assign(t.ar,{animalTeam:'فريق الإنتاجية',animalTeamTitle:'ا
 Object.assign(t.en,{animalTeam:'Productivity team',animalTeamTitle:'Headquarters nobody requested',lionName:'Lion',lionessName:'Lioness',gorillaName:'Gorilla'});
 
 function tr(key){return t[data.language||'ar'][key]||key}
+const HERO_FIRST_KEY='bf_hero_mission_phrase_first_v1';
+const HERO_RECENT_KEY='bf_hero_mission_phrase_recent_v1';
+function selectMissionHeroMessage(){
+ const target='يا هلا، أيها المؤجل المحترف.';
+ const lang=data.language||'ar';
+ let titlePool=[];
+ if(lang==='ar'){
+  const first=localStorage.getItem(HERO_FIRST_KEY)!=='1';
+  if(first){localStorage.setItem(HERO_FIRST_KEY,'1');return target}
+  if(Math.random()<.45)return target;
+  titlePool=(t.ar.heroTitles||[]).filter(x=>x!==target);
+ }
+ let recent=[];try{recent=JSON.parse(localStorage.getItem(HERO_RECENT_KEY)||'[]')}catch{}
+  const pool=titlePool.filter(x=>!recent.includes(x));
+  const choices=pool.length?pool:titlePool;
+ const message=choices[Math.floor(Math.random()*choices.length)];
+ localStorage.setItem(HERO_RECENT_KEY,JSON.stringify([...recent.filter(x=>x!==message),message].slice(-8)));
+ return message;
+}
 function applyLanguage(){
  const lang=data.language||'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $$('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));
@@ -65,7 +84,11 @@ function applyLanguage(){
   :{lion:"This is mine.",lioness:'Come on, there is still a lot left.',gorilla:'Chill, you rookie!'};
  $$('[data-animal-caption]').forEach(el=>{el.textContent=defaultCaptions[el.dataset.animalCaption]});
  document.title=tr('appName');
- if(!$('#heroTitle').dataset.userSet){const i=Math.floor(Math.random()*3);$('#heroTitle').textContent=tr('heroTitles')[i];$('#heroSubtitle').textContent=tr('heroSubs')[i]}
+ if(!$('#heroTitle').dataset.userSet){
+  if(data.language==='ar')$('#heroTitle').textContent=selectMissionHeroMessage();
+  else {const i=Math.floor(Math.random()*3);$('#heroTitle').textContent=tr('heroTitles')[i]}
+  $('#heroSubtitle').textContent=tr('heroSubs')[Math.floor(Math.random()*3)];
+ }
  renderAll();
 }
 
